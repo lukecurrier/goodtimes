@@ -23,7 +23,14 @@ export default async function ProfilePage() {
     .single();
 
   if (error || !profile) {
-    throw new Error("Unable to load your profile.");
+    console.error("Profile query failed", {
+      userId: user.id,
+      code: error?.code,
+      message: error?.message,
+      details: error?.details,
+      hint: error?.hint,
+    });
+    throw new Error(`Unable to load profile for user ${user.id}.`);
   }
 
   return (
