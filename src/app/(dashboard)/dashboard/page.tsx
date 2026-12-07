@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { logoutAction } from "@/features/auth/actions";
+import Link from "next/link";
 
 export default async function DashboardPage() {
   const supabase = await createClient();
@@ -23,14 +23,12 @@ export default async function DashboardPage() {
           </p>
         </div>
 
-        <form action={logoutAction}>
-          <button
-            type="submit"
-            className="rounded-md border px-4 py-2"
-          >
-            Sign out
-          </button>
-        </form>
+        <Link
+          href="/profile"
+          className="rounded-md border px-4 py-2"
+        >
+          My profile
+        </Link>
       </div>
 
       <section className="mt-12">
