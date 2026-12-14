@@ -1,6 +1,4 @@
 ## TODO
-- Account linking - email and google need to stay on same account. 
-    - Could also just make an error for a same email account saying "log in w your original method"
 - Validate album art for NSFW and duplicates
 - Validate music does not match something already out there
 
